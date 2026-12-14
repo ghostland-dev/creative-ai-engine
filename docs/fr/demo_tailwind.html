@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Créative - Interface Tailwind CSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary to-secondary font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
+                🧠 IA Créative
+            </h1>
+            <p class="text-xl text-white/90 max-w-2xl mx-auto">
+                Interface moderne avec Tailwind CSS
+            </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <!-- Feature 1 -->
+            <div class="bg-white rounded-2xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <div class="text-4xl mb-4">💡</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Génération d'Idées</h3>
+                <p class="text-gray-600 mb-4">Créez des idées novatrices dans différents domaines avec des scores de créativité, nouveauté et faisabilité.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-medium">Créativité</span>
+                    <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-medium">Nouveauté</span>
+                    <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-medium">Faisabilité</span>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-white rounded-2xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <div class="text-4xl mb-4">🎨</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Art Créatif</h3>
+                <p class="text-gray-600 mb-4">Générez des œuvres d'art visuelles, textuelles et musicales avec différents styles et techniques.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-medium">Visuel</span>
+                    <span class="bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-medium">Textuel</span>
+                    <span class="bg-indigo-500 text-white px-3 py-1 rounded-full text-xs font-medium">Musical</span>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-white rounded-2xl p-8 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <div class="text-4xl mb-4">🔬</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-3">Concepts Scientifiques</h3>
+                <p class="text-gray-600 mb-4">Développez des concepts scientifiques innovants avec méthodologies et applications potentielles.</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-medium">Physique</span>
+                    <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-medium">Biologie</span>
+                    <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-medium">IA</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Example Results -->
+        <div class="bg-white rounded-2xl p-8 shadow-2xl">
+            <h2 class="text-2xl font-bold text-primary mb-6">Exemples de Génération</h2>
+            
+            <!-- Example Ideas -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">💡 Idées Générées</h3>
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-xl p-6 border-l-4 border-primary">
+                        <h4 class="text-lg font-semibold text-gray-800 mb-3">Idée 1</h4>
+                        <p class="text-gray-700 mb-4 leading-relaxed">Interface neuronale directe pour la créativité</p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium">
+                                Créativité: 84%
+                            </span>
+                            <span class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                                Nouveauté: 58%
+                            </span>
+                            <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                                Faisabilité: 86%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Art -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">🎨 Œuvre d'Art</h3>
+                <div class="bg-gray-50 rounded-xl p-6 border-l-4 border-primary">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Révélation: L'océan et les étoiles</h4>
+                    <div class="space-y-3 mb-6">
+                        <p><span class="font-semibold text-gray-700">Description:</span> <span class="text-gray-600">Cette œuvre surréaliste explore le thème de 'L'océan et les étoiles' à travers vagues, bleu profond, mouvement.</span></p>
+                        <p><span class="font-semibold text-gray-700">Style:</span> <span class="text-gray-600">surrealist</span></p>
+                        <p><span class="font-semibold text-gray-700">Médium:</span> <span class="text-gray-600">digital</span></p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-primary text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Créativité: 81%
+                        </span>
+                        <span class="bg-purple-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Originalité: 61%
+                        </span>
+                        <span class="bg-pink-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Esthétique: 91%
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Example Science -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">🔬 Concept Scientifique</h3>
+                <div class="bg-gray-50 rounded-xl p-6 border-l-4 border-primary">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">Intrication quantique dans les systèmes biologiques</h4>
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <span class="font-semibold text-gray-700">Description:</span>
+                            <p class="text-gray-600 mt-1">Révolution conceptuelle unifiant relativité et électromagnétisme à travers un nouveau paradigme.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <span class="font-semibold text-gray-700">Domain:</span>
+                                <p class="text-gray-600">physics</p>
+                            </div>
+                            <div>
+                                <span class="font-semibold text-gray-700">Niveau d'innovation:</span>
+                                <p class="text-gray-600">breakthrough</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Nouveauté: 75%
+                        </span>
+                        <span class="bg-green-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Faisabilité: 45%
+                        </span>
+                        <span class="bg-orange-500 text-white px-4 py-2 rounded-full text-sm font-medium">
+                            Impact: 81%
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-12">
+            <a href="http://localhost:8080" 
+               class="inline-flex items-center px-8 py-4 bg-white text-primary font-bold text-lg rounded-xl hover:shadow-lg transform hover:-translate-y-1 transition-all duration-200">
+                🚀 Essayer l'Interface Complète
+            </a>
+        </div>
+    </div>
+</body>
+</html>

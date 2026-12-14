@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Créative - Interface Optimisée</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary to-secondary font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">
+                🧠 IA Créative
+            </h1>
+            <p class="text-lg text-white/90 max-w-2xl mx-auto">
+                Interface optimisée - Aucun scroll nécessaire
+            </p>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
+            <!-- Génération d'idées -->
+            <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    💡 Génération d'Idées
+                </h2>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">
+                            Contexte :
+                        </label>
+                        <textarea 
+                            placeholder="Ex: Comment améliorer la durabilité urbaine?"
+                            class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Domaine :
+                            </label>
+                            <select class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm">
+                                <option value="general">Général</option>
+                                <option value="technology">Technologie</option>
+                                <option value="art">Art</option>
+                                <option value="science">Science</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Nombre :
+                            </label>
+                            <input 
+                                type="number" 
+                                value="3" 
+                                min="1" 
+                                max="10"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                        </div>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm">
+                        Générer des Idées
+                    </button>
+                </form>
+            </div>
+
+            <!-- Génération d'art -->
+            <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    🎨 Génération d'Art
+                </h2>
+                
+                <!-- Tabs -->
+                <div class="flex bg-gray-100 rounded-lg p-1 mb-4">
+                    <button class="tab flex-1 py-2 px-3 text-center rounded-md transition-all duration-200 font-medium text-sm bg-primary text-white">
+                        Visuel
+                    </button>
+                    <button class="tab flex-1 py-2 px-3 text-center rounded-md transition-all duration-200 font-medium text-sm text-gray-600">
+                        Textuel
+                    </button>
+                    <button class="tab flex-1 py-2 px-3 text-center rounded-md transition-all duration-200 font-medium text-sm text-gray-600">
+                        Musical
+                    </button>
+                </div>
+
+                <!-- Art Visuel -->
+                <div class="space-y-4">
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Prompt :
+                            </label>
+                            <textarea 
+                                placeholder="Ex: L'océan et les étoiles"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    Style :
+                                </label>
+                                <select class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm">
+                                    <option value="abstract">Abstrait</option>
+                                    <option value="realistic">Réaliste</option>
+                                    <option value="impressionist">Impressionniste</option>
+                                    <option value="surrealist">Surréaliste</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                    Médium :
+                                </label>
+                                <select class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm">
+                                    <option value="digital">Numérique</option>
+                                    <option value="painting">Peinture</option>
+                                    <option value="sculpture">Sculpture</option>
+                                    <option value="photography">Photographie</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm">
+                            Créer l'Œuvre
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Génération scientifique -->
+            <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    🔬 Concepts Scientifiques
+                </h2>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">
+                            Domaine de recherche :
+                        </label>
+                        <textarea 
+                            placeholder="Ex: Intrication quantique dans les systèmes biologiques"
+                            class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Niveau :
+                            </label>
+                            <select class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm">
+                                <option value="incremental">Incrémental</option>
+                                <option value="moderate">Modéré</option>
+                                <option value="breakthrough">Percée</option>
+                                <option value="revolutionary">Révolutionnaire</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                                Domaine :
+                            </label>
+                            <select class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm">
+                                <option value="physics">Physique</option>
+                                <option value="biology">Biologie</option>
+                                <option value="chemistry">Chimie</option>
+                                <option value="ai_computer">IA/Informatique</option>
+                                <option value="medicine">Médecine</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm">
+                        Générer le Concept
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Features -->
+        <div class="bg-white rounded-2xl p-6 shadow-2xl">
+            <h2 class="text-xl font-bold text-primary mb-4">✨ Améliorations de l'Expérience Utilisateur</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="text-center">
+                    <div class="text-3xl mb-2">📱</div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Responsive</h3>
+                    <p class="text-xs text-gray-600">S'adapte à tous les écrans</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Rapide</h3>
+                    <p class="text-xs text-gray-600">Interface compacte et fluide</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🎯</div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Modal</h3>
+                    <p class="text-xs text-gray-600">Résultats en popup</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl mb-2">🎨</div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Moderne</h3>
+                    <p class="text-xs text-gray-600">Design Tailwind CSS</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-6">
+            <a href="http://localhost:8080" 
+               class="inline-flex items-center px-8 py-4 bg-white text-primary font-bold text-lg rounded-xl hover:shadow-lg transform hover:-translate-y-1 transition-all duration-200">
+                🚀 Essayer l'Interface Complète
+            </a>
+        </div>
+    </div>
+</body>
+</html>

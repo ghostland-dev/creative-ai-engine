@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative AI Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary to-secondary font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 drop-shadow-lg">
+                🧠 Creative AI Engine
+            </h1>
+            <p class="text-lg text-white/90 max-w-2xl mx-auto">
+                Generate new ideas, art and scientific concepts
+            </p>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
+            <!-- Génération d'idées -->
+            <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    💡 Idea generator
+                </h2>
+                <form id="ideasForm" class="space-y-4">
+                    <div>
+                        <label for="ideasContext" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Context:
+                        </label>
+                        <textarea 
+                            id="ideasContext" 
+                            placeholder="e.g. How can we make cities more sustainable?"
+                            class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="ideasDomain" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Domain:
+                            </label>
+                            <select 
+                                id="ideasDomain"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                                <option value="general">General</option>
+                                <option value="technology">Technology</option>
+                                <option value="art">Art</option>
+                                <option value="science">Science</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="numIdeas" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Number:
+                            </label>
+                            <input 
+                                type="number" 
+                                id="numIdeas" 
+                                value="3" 
+                                min="1" 
+                                max="10"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                        </div>
+                    </div>
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none text-sm"
+                    >
+                        Generate ideas
+                    </button>
+                </form>
+            </div>
+
+            <!-- Génération d'art -->
+            <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    🎨 Art generator
+                </h2>
+                
+                <!-- Tabs -->
+                <div class="flex bg-gray-100 rounded-lg p-1 mb-4">
+                    <button 
+                        class="tab flex-1 py-2 px-3 text-center rounded-md transition-all duration-200 font-medium text-sm active:bg-primary active:text-white"
+                        onclick="switchTab('visual')"
+                    >
+                        Visual
+                    </button>
+                    <button 
+                        class="tab flex-1 py-2 px-3 text-center rounded-md transition-all duration-200 font-medium text-sm"
+                        onclick="switchTab('textual')"
+                    >
+                        Text
+                    </button>
+                    <button 
+                        class="tab flex-1 py-2 px-3 text-center rounded-md transition-all duration-200 font-medium text-sm"
+                        onclick="switchTab('musical')"
+                    >
+                        Musical
+                    </button>
+                </div>
+
+                <!-- Art Visuel -->
+                <div id="visual" class="tab-content space-y-4">
+                    <form id="visualArtForm" class="space-y-4">
+                        <div>
+                            <label for="visualPrompt" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Prompt :
+                            </label>
+                            <textarea 
+                                id="visualPrompt" 
+                                placeholder="e.g. The ocean and the stars"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="artStyle" class="block text-sm font-semibold text-gray-700 mb-1">
+                                    Style:
+                                </label>
+                                <select 
+                                    id="artStyle"
+                                    class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                                >
+                                    <option value="abstract">Abstract</option>
+                                    <option value="realistic">Realistic</option>
+                                    <option value="impressionist">Impressionist</option>
+                                    <option value="surrealist">Surrealist</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="artMedium" class="block text-sm font-semibold text-gray-700 mb-1">
+                                    Medium:
+                                </label>
+                                <select 
+                                    id="artMedium"
+                                    class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                                >
+                                    <option value="digital">Digital</option>
+                                    <option value="painting">Painting</option>
+                                    <option value="sculpture">Sculpture</option>
+                                    <option value="photography">Photography</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm"
+                        >
+                            Create artwork
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Art Textuel -->
+                <div id="textual" class="tab-content hidden space-y-4">
+                    <form id="textualArtForm" class="space-y-4">
+                        <div>
+                            <label for="textualPrompt" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Prompt :
+                            </label>
+                            <textarea 
+                                id="textualPrompt" 
+                                placeholder="e.g. The moon in the water"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                        <div>
+                            <label for="textGenre" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Genre :
+                            </label>
+                            <select 
+                                id="textGenre"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                                <option value="poetry">Poetry</option>
+                                <option value="prose">Prose</option>
+                                <option value="script">Script</option>
+                            </select>
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm"
+                        >
+                            Generate text
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Art Musical -->
+                <div id="musical" class="tab-content hidden space-y-4">
+                    <form id="musicalArtForm" class="space-y-4">
+                        <div>
+                            <label for="musicalPrompt" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Prompt :
+                            </label>
+                            <textarea 
+                                id="musicalPrompt" 
+                                placeholder="e.g. A journey through space"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                                rows="2"
+                            ></textarea>
+                        </div>
+                        <div>
+                            <label for="musicGenre" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Genre :
+                            </label>
+                            <select 
+                                id="musicGenre"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                                <option value="classical">Classical</option>
+                                <option value="jazz">Jazz</option>
+                                <option value="electronic">Electronic</option>
+                            </select>
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm"
+                        >
+                            Compose music
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Génération scientifique -->
+            <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
+                <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    🔬 Concepts Scientifiques
+                </h2>
+                <form id="scienceForm" class="space-y-4">
+                    <div>
+                        <label for="researchArea" class="block text-sm font-semibold text-gray-700 mb-1">
+                            Research area:
+                        </label>
+                        <textarea 
+                            id="researchArea" 
+                            placeholder="e.g. Quantum entanglement in biological systems"
+                            class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 resize-none text-sm"
+                            rows="2"
+                        ></textarea>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="innovationLevel" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Level:
+                            </label>
+                            <select 
+                                id="innovationLevel"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                                <option value="incremental">Incremental</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="breakthrough">Breakthrough</option>
+                                <option value="revolutionary">Revolutionary</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="scienceDomain" class="block text-sm font-semibold text-gray-700 mb-1">
+                                Domain:
+                            </label>
+                            <select 
+                                id="scienceDomain"
+                                class="w-full px-3 py-2 border-2 border-gray-200 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 text-sm"
+                            >
+                                <option value="physics">Physics</option>
+                                <option value="biology">Biology</option>
+                                <option value="chemistry">Chemistry</option>
+                                <option value="ai_computer">AI / Computing</option>
+                                <option value="medicine">Medicine</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gradient-to-r from-primary to-secondary text-white font-semibold py-3 px-4 rounded-lg hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 text-sm"
+                    >
+                        Generate concept
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Résultats - Modal Style -->
+        <div id="results" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl p-6 shadow-2xl max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-primary">Results</h3>
+                    <button onclick="closeResults()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                </div>
+                <div id="resultsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentTab = 'visual';
+
+        // Fonction pour changer d'onglet
+        function switchTab(tabName) {
+            // Masque tous les contenus d'onglets
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('space-y-6');
+            });
+            
+            // Désactive tous les onglets
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('bg-primary', 'text-white');
+                tab.classList.add('text-gray-600');
+            });
+            
+            // Active le nouvel onglet et son contenu
+            document.getElementById(tabName).classList.remove('hidden');
+            document.getElementById(tabName).classList.add('space-y-6');
+            event.target.classList.add('bg-primary', 'text-white');
+            event.target.classList.remove('text-gray-600');
+            currentTab = tabName;
+        }
+
+        // Fonction pour afficher les résultats
+        function showResults(content) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.classList.remove('hidden');
+            document.getElementById('resultsContent').innerHTML = content;
+        }
+
+        // Fonction pour fermer le modal
+        function closeResults() {
+            document.getElementById('results').classList.add('hidden');
+        }
+
+        // Fonction pour afficher une erreur
+        function showError(message) {
+            showResults(`
+                <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-lg">
+                    <div class="flex">
+                        <div class="ml-3">
+                            <p class="text-sm text-red-700">❌ Error: ${message}</p>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Fonction pour afficher un message de succès
+        function showSuccess(message) {
+            showResults(`
+                <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-lg">
+                    <div class="flex">
+                        <div class="ml-3">
+                            <p class="text-sm text-green-700">✅ ${message}</p>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Fonction pour afficher un indicateur de chargement
+        function showLoading() {
+            showResults(`
+                <div class="text-center py-8">
+                    <div class="inline-flex items-center px-4 py-2 font-semibold leading-6 text-sm shadow rounded-md text-primary bg-white">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        Generating...
+                    </div>
+                </div>
+            `);
+        }
+
+        // Gestionnaire pour la génération d'idées
+        document.getElementById('ideasForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const context = document.getElementById('ideasContext').value;
+            const domain = document.getElementById('ideasDomain').value;
+            const numIdeas = document.getElementById('numIdeas').value;
+            
+            if (!context.trim()) {
+                showError('Veuillez saisir un contexte');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/ideas/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        context: context,
+                        domain: domain,
+                        num_ideas: parseInt(numIdeas)
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultsHtml = '<h3 class="text-lg font-bold text-primary mb-4">💡 Generated ideas</h3>';
+                    
+                    data.ideas.forEach((idea, index) => {
+                        resultsHtml += `
+                            <div class="bg-gray-50 rounded-lg p-4 mb-3 border-l-4 border-primary">
+                                <h4 class="text-sm font-semibold text-gray-800 mb-2">Idea ${index + 1}</h4>
+                                <p class="text-gray-700 mb-3 text-sm leading-relaxed">${idea.content}</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-medium">
+                                        Creativity: ${(idea.creativity_score * 100).toFixed(0)}%
+                                    </span>
+                                    <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                        Novelty: ${(idea.novelty_score * 100).toFixed(0)}%
+                                    </span>
+                                    <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                        Feasibility: ${(idea.feasibility_score * 100).toFixed(0)}%
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    showResults(resultsHtml);
+                } else {
+                    showError(data.error || 'Could not generate ideas');
+                }
+            } catch (error) {
+                showError('Erreur de connexion: ' + error.message);
+            }
+        });
+
+        // Gestionnaire pour l'art visuel
+        document.getElementById('visualArtForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const prompt = document.getElementById('visualPrompt').value;
+            const style = document.getElementById('artStyle').value;
+            const medium = document.getElementById('artMedium').value;
+            
+            if (!prompt.trim()) {
+                showError('Veuillez saisir un prompt artistique');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/art/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        art_type: 'visual',
+                        style: style,
+                        medium: medium
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const artwork = data.artwork;
+                    let resultsHtml = '<h3 class="text-lg font-bold text-primary mb-4">🎨 Generated artwork</h3>';
+                    resultsHtml += `
+                        <div class="bg-gray-50 rounded-lg p-4 border-l-4 border-primary">
+                            <h4 class="text-sm font-bold text-gray-800 mb-3">${artwork.title}</h4>
+                            <div class="space-y-2 mb-4 text-xs">
+                                <p><span class="font-semibold text-gray-700">Description:</span> <span class="text-gray-600">${artwork.description}</span></p>
+                                <p><span class="font-semibold text-gray-700">Style:</span> <span class="text-gray-600">${artwork.style}</span></p>
+                                <p><span class="font-semibold text-gray-700">Medium:</span> <span class="text-gray-600">${artwork.medium}</span></p>
+                                <p><span class="font-semibold text-gray-700">Elements:</span> <span class="text-gray-600">${artwork.elements.join(', ')}</span></p>
+                                <p><span class="font-semibold text-gray-700">Techniques:</span> <span class="text-gray-600">${artwork.techniques.join(', ')}</span></p>
+                                <p><span class="font-semibold text-gray-700">Emotions:</span> <span class="text-gray-600">${artwork.emotions.join(', ')}</span></p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-primary text-white px-3 py-1 rounded-full text-xs font-medium">
+                                    Creativity: ${(artwork.creativity_score * 100).toFixed(0)}%
+                                </span>
+                                <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                    Originality: ${(artwork.originality_score * 100).toFixed(0)}%
+                                </span>
+                                <span class="bg-pink-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                    Aesthetics: ${(artwork.aesthetic_score * 100).toFixed(0)}%
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    showResults(resultsHtml);
+                } else {
+                    showError(data.error || 'Could not generate the artwork');
+                }
+            } catch (error) {
+                showError('Erreur de connexion: ' + error.message);
+            }
+        });
+
+        // Gestionnaire pour l'art textuel
+        document.getElementById('textualArtForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const prompt = document.getElementById('textualPrompt').value;
+            const genre = document.getElementById('textGenre').value;
+            
+            if (!prompt.trim()) {
+                showError('Veuillez saisir un prompt textuel');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/art/textual', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        genre: genre
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultsHtml = '<h3 class="text-lg font-bold text-primary mb-4">📝 Generated text</h3>';
+                    resultsHtml += `
+                        <div class="bg-gray-50 rounded-lg p-4 border-l-4 border-primary">
+                            <h4 class="text-sm font-semibold text-gray-800 mb-3">Genre: ${data.genre}</h4>
+                            <div class="bg-white p-3 rounded-lg border">
+                                <p class="whitespace-pre-line italic text-gray-700 leading-relaxed text-sm">${data.content}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    showResults(resultsHtml);
+                } else {
+                    showError(data.error || 'Could not generate the text');
+                }
+            } catch (error) {
+                showError('Erreur de connexion: ' + error.message);
+            }
+        });
+
+        // Gestionnaire pour l'art musical
+        document.getElementById('musicalArtForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const prompt = document.getElementById('musicalPrompt').value;
+            const genre = document.getElementById('musicGenre').value;
+            
+            if (!prompt.trim()) {
+                showError('Veuillez saisir un prompt musical');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/art/musical', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        prompt: prompt,
+                        genre: genre
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    let resultsHtml = '<h3 class="text-lg font-bold text-primary mb-4">🎵 Generated composition</h3>';
+                    resultsHtml += `
+                        <div class="bg-gray-50 rounded-lg p-4 border-l-4 border-primary">
+                            <h4 class="text-sm font-semibold text-gray-800 mb-3">Genre: ${data.genre}</h4>
+                            <div class="bg-white p-3 rounded-lg border">
+                                <p class="whitespace-pre-line text-gray-700 leading-relaxed text-sm">${data.content}</p>
+                            </div>
+                        </div>
+                    `;
+                    
+                    showResults(resultsHtml);
+                } else {
+                    showError(data.error || 'Could not generate the music');
+                }
+            } catch (error) {
+                showError('Erreur de connexion: ' + error.message);
+            }
+        });
+
+        // Gestionnaire pour les concepts scientifiques
+        document.getElementById('scienceForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const researchArea = document.getElementById('researchArea').value;
+            const innovationLevel = document.getElementById('innovationLevel').value;
+            const domain = document.getElementById('scienceDomain').value;
+            
+            if (!researchArea.trim()) {
+                showError('Veuillez saisir un domaine de recherche');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/science/generate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        research_area: researchArea,
+                        innovation_level: innovationLevel,
+                        domain: domain
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    const concept = data.concept;
+                    let resultsHtml = '<h3 class="text-lg font-bold text-primary mb-4">🔬 Generated scientific concept</h3>';
+                    resultsHtml += `
+                        <div class="bg-gray-50 rounded-lg p-4 border-l-4 border-primary">
+                            <h4 class="text-sm font-bold text-gray-800 mb-3">${concept.title}</h4>
+                            
+                            <div class="space-y-2 mb-4 text-xs">
+                                <div>
+                                    <span class="font-semibold text-gray-700">Description:</span>
+                                    <p class="text-gray-600 mt-1">${concept.description}</p>
+                                </div>
+                                <div>
+                                    <span class="font-semibold text-gray-700">Hypothesis:</span>
+                                    <p class="text-gray-600 mt-1">${concept.hypothesis}</p>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <span class="font-semibold text-gray-700">Domain:</span>
+                                        <p class="text-gray-600">${concept.domain}</p>
+                                    </div>
+                                    <div>
+                                        <span class="font-semibold text-gray-700">Level:</span>
+                                        <p class="text-gray-600">${concept.innovation_level}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 gap-4 mb-4">
+                                <div>
+                                    <h5 class="font-semibold text-gray-700 mb-2 text-xs">Applications:</h5>
+                                    <ul class="space-y-1">
+                                        ${concept.potential_applications.map(app => `<li class="text-gray-600 flex items-start text-xs"><span class="text-primary mr-1">•</span>${app}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-semibold text-gray-700 mb-2 text-xs">Challenges:</h5>
+                                    <ul class="space-y-1">
+                                        ${concept.challenges.map(challenge => `<li class="text-gray-600 flex items-start text-xs"><span class="text-red-500 mr-1">⚠</span>${challenge}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h5 class="font-semibold text-gray-700 mb-2 text-xs">Methodology:</h5>
+                                    <ul class="space-y-1">
+                                        ${concept.methodology.map(method => `<li class="text-gray-600 flex items-start text-xs"><span class="text-blue-500 mr-1">🔬</span>${method}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                    Novelty: ${(concept.novelty_score * 100).toFixed(0)}%
+                                </span>
+                                <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                    Feasibility: ${(concept.feasibility_score * 100).toFixed(0)}%
+                                </span>
+                                <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-medium">
+                                    Impact: ${(concept.impact_score * 100).toFixed(0)}%
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    showResults(resultsHtml);
+                } else {
+                    showError(data.error || 'Could not generate the concept');
+                }
+            } catch (error) {
+                showError('Erreur de connexion: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
