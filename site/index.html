@@ -144,7 +144,7 @@
   </section>
 
   <div class="card proto">
-    <b>About this prototype.</b> The networks (divergent thinking, analogical reasoning, combinatorial innovation) are wired in but not trained. Text comes from curated vocabularies and templates; the networks and random sampling pick how they're combined, and the scores are illustrative. When the live engine is offline, the sample prompts show real outputs it generated earlier.
+    <b>About this prototype.</b> The networks (divergent thinking, analogical reasoning, combinatorial innovation) are wired in but not trained. Text comes from curated vocabularies and templates; the networks and random sampling pick how they're combined, and the scores are illustrative. On GitHub Pages, the sample prompts show real outputs it generated earlier; run it locally to use your own prompts.
   </div>
   <footer>Source code, API and Docker setup: <a href="https://github.com/ghostland-dev/creative-ai-engine">github.com/ghostland-dev/creative-ai-engine</a></footer>
 </main>
@@ -155,10 +155,9 @@
   const $ = id => document.getElementById(id);
   Arcade.init({ project: "creative", title: "🧠 Creative AI Engine", accent: "#6d5df5" });
 
-  // Same origin when served by Flask; the Hugging Face Space when hosted on GitHub Pages.
-  const SPACE = "https://__HF_USER__-creative-ai-engine.hf.space";
-  const API_BASE = location.hostname.endsWith("github.io") ? SPACE : "";
-  const SPACE_READY = !SPACE.includes("__HF_USER__");
+  // The live engine is the Flask server that serves this page. GitHub Pages has no server: offline preview.
+  const API_BASE = "";
+  const STATIC_HOST = location.hostname.endsWith("github.io");
 
   const GENS = {
     ideas: { e: "💡", t: "Ideas", s: "Brainstorm", endpoint: "/api/ideas/generate", title: "💡 Brainstorm ideas", sub: "Describe a problem or a context. Get several ideas, scored.",
@@ -178,12 +177,12 @@
   // ---------- engine status ----------
   function setStatus(kind, text) { $("dot").className = "dot " + kind; $("status").textContent = text; }
   async function ping(tries) {
-    if (API_BASE && !SPACE_READY) { setStatus("", "Offline preview · live engine not deployed yet"); return; }
+    if (STATIC_HOST) { setStatus("", "Offline preview · run it locally for your own prompts"); return; }
     setStatus("warn", tries > 10 ? "Waking up the engine…" : "Connecting to the engine…");
     try {
       const r = await fetch(API_BASE + "/api/health", { cache: "no-store" });
       if (!r.ok) throw new Error(r.status);
-      live = true; setStatus("ok", API_BASE ? "Live engine on Hugging Face" : "Live engine");
+      live = true; setStatus("ok", "Live engine");
     } catch (e) {
       if (tries > 0) setTimeout(() => ping(tries - 1), 8000);
       else setStatus("", "Offline preview · sample prompts only");
@@ -319,8 +318,8 @@
   function showOffline(err) {
     $("empty")?.remove();
     const card = document.createElement("article"); card.className = "card msg";
-    card.innerHTML = `<h3>😴 The live engine is offline</h3>
-      <p>${API_BASE && !SPACE_READY ? "The hosted server isn't deployed yet." : "The server didn't answer" + (err ? ` (${esc(err)})` : "") + "."} Pick one of the <b>sample prompts</b> to see real outputs it generated earlier, or run it on your machine:</p>
+    card.innerHTML = `<h3>😴 Custom prompts need the live engine</h3>
+      <p>${STATIC_HOST ? "This page is hosted on GitHub Pages, which can't run the PyTorch engine." : "The server didn't answer" + (err ? ` (${esc(err)})` : "") + "."} Pick one of the <b>sample prompts</b> to see real outputs it generated earlier, or run it on your machine:</p>
       <code class="cmd">git clone https://github.com/ghostland-dev/creative-ai-engine
 cd creative-ai-engine && docker build -t creative-ai . && docker run -p 7860:7860 creative-ai</code>`;
     $("feed").prepend(card);

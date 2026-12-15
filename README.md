@@ -4,7 +4,6 @@ A prototype "creative AI" that generates **ideas**, **visual art briefs**, **poe
 It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architecture is built from PyTorch modules: divergent thinking, analogical reasoning and combinatorial innovation.
 
 [![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/creative-ai-engine/)
-[![Live demo](https://img.shields.io/badge/🤗%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/__HF_USER__/creative-ai-engine)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -16,9 +15,7 @@ It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architectu
 ## Try it
 
 **In your browser:** [ghostland-dev.github.io/creative-ai-engine](https://ghostland-dev.github.io/creative-ai-engine/). Pick one of the 5 generators (💡 Ideas, 🎨 Visual art, ✍️ Writing, 🎵 Music, 🔬 Science), write a prompt or press **🎲 Surprise me**, and results stack up in a feed with score bars, copy and rating buttons. A daily challenge and XP / badges come with it.
-PyTorch can't run in the browser, so the page calls the API on the Hugging Face Space. When that server is offline, the sample prompts still work: they show real outputs the engine generated earlier (`site/samples.json`, labelled *offline preview*).
-
-**Online:** the [live demo](https://huggingface.co/spaces/__HF_USER__/creative-ai-engine) serves the same page with the engine behind it.
+PyTorch can't run in the browser, so on GitHub Pages the sample prompts show real outputs the engine generated earlier (`site/samples.json`, labelled *offline preview*). Run it locally (below) to generate from your own prompts: the same page then talks to the live engine.
 
 **Locally with Docker:**
 

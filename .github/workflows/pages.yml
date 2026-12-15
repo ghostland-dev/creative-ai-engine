@@ -23,7 +23,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # The page is the same UI that Flask serves. On github.io it calls the Hugging Face Space API.
+      # The page is the same UI that Flask serves. On github.io it runs as an offline preview (sample outputs).
       - name: Build site
         run: |
           mkdir _site
