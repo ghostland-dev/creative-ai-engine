@@ -23,6 +23,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen bg-gradient-to-br from-primary to-secondary font-sans">
+    <div id="apiBanner" class="hidden max-w-3xl mx-auto mt-4 mx-4 px-4 py-3 rounded-lg bg-white/90 text-gray-800 text-sm text-center"></div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <!-- Header -->
         <div class="text-center mb-6">
@@ -36,7 +37,7 @@
 
         <!-- Main Content Grid -->
         <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-6">
-            <!-- Génération d'idées -->
+            <!-- Idea generation -->
             <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
                 <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
                     💡 Idea generator
@@ -92,7 +93,7 @@
                 </form>
             </div>
 
-            <!-- Génération d'art -->
+            <!-- Art generation -->
             <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
                 <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
                     🎨 Art generator
@@ -246,7 +247,7 @@
                 </div>
             </div>
 
-            <!-- Génération scientifique -->
+            <!-- Scientific generation -->
             <div class="bg-white rounded-2xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 hover:-translate-y-1">
                 <h2 class="text-xl font-bold text-primary mb-4 flex items-center">
                     🔬 Concepts Scientifiques
@@ -304,7 +305,7 @@
             </div>
         </div>
 
-        <!-- Résultats - Modal Style -->
+        <!-- Results modal -->
         <div id="results" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
             <div class="bg-white rounded-2xl p-6 shadow-2xl max-w-4xl w-full max-h-[80vh] overflow-y-auto">
                 <div class="flex justify-between items-center mb-4">
@@ -317,24 +318,47 @@
     </div>
 
     <script>
-        // Variables globales
+        // Same origin when served by Flask; the Hugging Face Space when hosted on GitHub Pages.
+        const API_BASE = location.hostname.endsWith('github.io') ? 'https://__HF_USER__-creative-ai-engine.hf.space' : '';
+
+
+        // On GitHub Pages the models run on a free Hugging Face Space, which sleeps when idle.
+        if (API_BASE) {
+            const banner = document.getElementById('apiBanner');
+            banner.classList.remove('hidden');
+            banner.textContent = 'Connecting to the model server on Hugging Face… (it can take about a minute to wake up)';
+            const ping = async (tries) => {
+                try {
+                    const r = await fetch(API_BASE + '/api/health');
+                    if (!r.ok) throw new Error(r.status);
+                    banner.textContent = '✅ Model server ready. Generation runs on a free Hugging Face Space.';
+                    setTimeout(() => banner.classList.add('hidden'), 4000);
+                } catch (e) {
+                    if (tries > 0) { setTimeout(() => ping(tries - 1), 10000); return; }
+                    banner.innerHTML = 'The model server is not reachable right now. Try again later or run it locally: <a class="underline" href="https://github.com/ghostland-dev/creative-ai-engine">see the README</a>.';
+                }
+            };
+            ping(12);
+        }
+
+        // Global state
         let currentTab = 'visual';
 
-        // Fonction pour changer d'onglet
+        // Switch tab
         function switchTab(tabName) {
-            // Masque tous les contenus d'onglets
+            // Hide every tab panel
             document.querySelectorAll('.tab-content').forEach(content => {
                 content.classList.add('hidden');
                 content.classList.remove('space-y-6');
             });
             
-            // Désactive tous les onglets
+            // Deactivate every tab
             document.querySelectorAll('.tab').forEach(tab => {
                 tab.classList.remove('bg-primary', 'text-white');
                 tab.classList.add('text-gray-600');
             });
             
-            // Active le nouvel onglet et son contenu
+            // Activate the new tab and its panel
             document.getElementById(tabName).classList.remove('hidden');
             document.getElementById(tabName).classList.add('space-y-6');
             event.target.classList.add('bg-primary', 'text-white');
@@ -342,19 +366,19 @@
             currentTab = tabName;
         }
 
-        // Fonction pour afficher les résultats
+        // Show results
         function showResults(content) {
             const resultsDiv = document.getElementById('results');
             resultsDiv.classList.remove('hidden');
             document.getElementById('resultsContent').innerHTML = content;
         }
 
-        // Fonction pour fermer le modal
+        // Close the modal
         function closeResults() {
             document.getElementById('results').classList.add('hidden');
         }
 
-        // Fonction pour afficher une erreur
+        // Show an error
         function showError(message) {
             showResults(`
                 <div class="bg-red-50 border-l-4 border-red-400 p-4 rounded-lg">
@@ -367,7 +391,7 @@
             `);
         }
 
-        // Fonction pour afficher un message de succès
+        // Show a success message
         function showSuccess(message) {
             showResults(`
                 <div class="bg-green-50 border-l-4 border-green-400 p-4 rounded-lg">
@@ -380,7 +404,7 @@
             `);
         }
 
-        // Fonction pour afficher un indicateur de chargement
+        // Show a loading indicator
         function showLoading() {
             showResults(`
                 <div class="text-center py-8">
@@ -395,7 +419,7 @@
             `);
         }
 
-        // Gestionnaire pour la génération d'idées
+        // Idea generation
         document.getElementById('ideasForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
@@ -404,14 +428,14 @@
             const numIdeas = document.getElementById('numIdeas').value;
             
             if (!context.trim()) {
-                showError('Veuillez saisir un contexte');
+                showError('Please enter a context');
                 return;
             }
             
             showLoading();
             
             try {
-                const response = await fetch('/api/ideas/generate', {
+                const response = await fetch(API_BASE + '/api/ideas/generate', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -453,11 +477,11 @@
                     showError(data.error || 'Could not generate ideas');
                 }
             } catch (error) {
-                showError('Erreur de connexion: ' + error.message);
+                showError('Connection error: ' + error.message);
             }
         });
 
-        // Gestionnaire pour l'art visuel
+        // Visual art
         document.getElementById('visualArtForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
@@ -466,14 +490,14 @@
             const medium = document.getElementById('artMedium').value;
             
             if (!prompt.trim()) {
-                showError('Veuillez saisir un prompt artistique');
+                showError('Please enter an art prompt');
                 return;
             }
             
             showLoading();
             
             try {
-                const response = await fetch('/api/art/generate', {
+                const response = await fetch(API_BASE + '/api/art/generate', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -521,11 +545,11 @@
                     showError(data.error || 'Could not generate the artwork');
                 }
             } catch (error) {
-                showError('Erreur de connexion: ' + error.message);
+                showError('Connection error: ' + error.message);
             }
         });
 
-        // Gestionnaire pour l'art textuel
+        // Text art
         document.getElementById('textualArtForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
@@ -533,14 +557,14 @@
             const genre = document.getElementById('textGenre').value;
             
             if (!prompt.trim()) {
-                showError('Veuillez saisir un prompt textuel');
+                showError('Please enter a text prompt');
                 return;
             }
             
             showLoading();
             
             try {
-                const response = await fetch('/api/art/textual', {
+                const response = await fetch(API_BASE + '/api/art/textual', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -569,11 +593,11 @@
                     showError(data.error || 'Could not generate the text');
                 }
             } catch (error) {
-                showError('Erreur de connexion: ' + error.message);
+                showError('Connection error: ' + error.message);
             }
         });
 
-        // Gestionnaire pour l'art musical
+        // Music
         document.getElementById('musicalArtForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
@@ -581,14 +605,14 @@
             const genre = document.getElementById('musicGenre').value;
             
             if (!prompt.trim()) {
-                showError('Veuillez saisir un prompt musical');
+                showError('Please enter a music prompt');
                 return;
             }
             
             showLoading();
             
             try {
-                const response = await fetch('/api/art/musical', {
+                const response = await fetch(API_BASE + '/api/art/musical', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -617,11 +641,11 @@
                     showError(data.error || 'Could not generate the music');
                 }
             } catch (error) {
-                showError('Erreur de connexion: ' + error.message);
+                showError('Connection error: ' + error.message);
             }
         });
 
-        // Gestionnaire pour les concepts scientifiques
+        // Scientific concepts
         document.getElementById('scienceForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             
@@ -630,14 +654,14 @@
             const domain = document.getElementById('scienceDomain').value;
             
             if (!researchArea.trim()) {
-                showError('Veuillez saisir un domaine de recherche');
+                showError('Please enter a research field');
                 return;
             }
             
             showLoading();
             
             try {
-                const response = await fetch('/api/science/generate', {
+                const response = await fetch(API_BASE + '/api/science/generate', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -721,7 +745,7 @@
                     showError(data.error || 'Could not generate the concept');
                 }
             } catch (error) {
-                showError('Erreur de connexion: ' + error.message);
+                showError('Connection error: ' + error.message);
             }
         });
     </script>

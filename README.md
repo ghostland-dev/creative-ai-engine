@@ -3,6 +3,7 @@
 A prototype "creative AI" that generates **ideas**, **visual art briefs**, **poems, prose and scripts**, **music sketches** and **scientific concepts** from a short prompt.
 It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architecture is built from PyTorch modules: divergent thinking, analogical reasoning and combinatorial innovation.
 
+[![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/creative-ai-engine/)
 [![Live demo](https://img.shields.io/badge/🤗%20Live%20demo-Hugging%20Face-yellow)](https://huggingface.co/spaces/__HF_USER__/creative-ai-engine)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
@@ -13,6 +14,8 @@ It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architectu
 ---
 
 ## Try it
+
+**In your browser:** [ghostland-dev.github.io/creative-ai-engine](https://ghostland-dev.github.io/creative-ai-engine/) is the same web UI. PyTorch can't run in the browser, so it calls the API hosted on the Hugging Face Space.
 
 **Online:** open the [live demo](https://huggingface.co/spaces/__HF_USER__/creative-ai-engine) and use one of the three panels: *Idea generator*, *Art generator* (visual / text / music) or *Scientific concept*.
 
