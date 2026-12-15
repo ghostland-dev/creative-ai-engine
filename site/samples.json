@@ -1,0 +1,486 @@
+{
+ "ideas": [
+  {
+   "label": "Reduce food waste in cities",
+   "body": {
+    "context": "Reduce food waste in cities",
+    "domain": "technology",
+    "num_ideas": 4
+   },
+   "response": {
+    "count": 3,
+    "ideas": [
+     {
+      "category": "technology",
+      "content": "Learning algorithm based on dream simulation",
+      "creativity_score": 0.8106374408806867,
+      "feasibility_score": 0.644765700844846,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 0
+      },
+      "novelty_score": 0.7475567782116571,
+      "timestamp": "2026-12-15T11:32:47.493066"
+     },
+     {
+      "category": "technology",
+      "content": "Quantum AI system for urban optimization",
+      "creativity_score": 0.8636466890250407,
+      "feasibility_score": 0.44077726844106474,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 1
+      },
+      "novelty_score": 0.7229512067057263,
+      "timestamp": "2026-12-15T11:32:47.493105"
+     },
+     {
+      "category": "technology",
+      "content": "Direct neural interface for creativity",
+      "creativity_score": 0.8015365468929531,
+      "feasibility_score": 0.5663752408136811,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 7
+      },
+      "novelty_score": 0.5534445564887966,
+      "timestamp": "2026-12-15T11:32:47.493154"
+     }
+    ],
+    "success": true
+   }
+  },
+  {
+   "label": "A board game for remote teams",
+   "body": {
+    "context": "A board game for remote teams",
+    "domain": "business",
+    "num_ideas": 4
+   },
+   "response": {
+    "count": 3,
+    "ideas": [
+     {
+      "category": "business",
+      "content": "Cross-dimensional collaboration platform",
+      "creativity_score": 0.7174087282106046,
+      "feasibility_score": 0.7943396150776112,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 0
+      },
+      "novelty_score": 0.545730705662017,
+      "timestamp": "2026-12-15T11:32:47.502808"
+     },
+     {
+      "category": "business",
+      "content": "Accelerated learning through brain stimulation",
+      "creativity_score": 0.7360101719282843,
+      "feasibility_score": 0.7651111977129358,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 1
+      },
+      "novelty_score": 0.8492303381058184,
+      "timestamp": "2026-12-15T11:32:47.502835"
+     },
+     {
+      "category": "business",
+      "content": "System that recycles 100% of waste",
+      "creativity_score": 0.8953112273072663,
+      "feasibility_score": 0.6877162478225296,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 5
+      },
+      "novelty_score": 0.6004725160952552,
+      "timestamp": "2026-12-15T11:32:47.502875"
+     }
+    ],
+    "success": true
+   }
+  },
+  {
+   "label": "Make museums exciting for teenagers",
+   "body": {
+    "context": "Make museums exciting for teenagers",
+    "domain": "art",
+    "num_ideas": 4
+   },
+   "response": {
+    "count": 3,
+    "ideas": [
+     {
+      "category": "art",
+      "content": "Evolving painting driven by the viewer's emotions",
+      "creativity_score": 0.7449577239001074,
+      "feasibility_score": 0.503499317020381,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 0
+      },
+      "novelty_score": 0.6991365374378645,
+      "timestamp": "2026-12-15T11:32:47.515257"
+     },
+     {
+      "category": "art",
+      "content": "Interactive installation using bioluminescence",
+      "creativity_score": 0.6519171915567908,
+      "feasibility_score": 0.7715050409506287,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 2
+      },
+      "novelty_score": 0.8407427740078404,
+      "timestamp": "2026-12-15T11:32:47.515299"
+     },
+     {
+      "category": "art",
+      "content": "Symphony generated from brain activity",
+      "creativity_score": 0.9078640045509772,
+      "feasibility_score": 0.8890883106145469,
+      "metadata": {
+       "generation_method": "divergent_thinking",
+       "idea_id": 3
+      },
+      "novelty_score": 0.8631605350908675,
+      "timestamp": "2026-12-15T11:32:47.515311"
+     }
+    ],
+    "success": true
+   }
+  }
+ ],
+ "visual": [
+  {
+   "label": "A glass lighthouse in a storm",
+   "body": {
+    "prompt": "A glass lighthouse in a storm",
+    "art_type": "visual",
+    "style": "surrealist",
+    "medium": "digital"
+   },
+   "response": {
+    "artwork": {
+     "aesthetic_score": 0.9244840761723035,
+     "creativity_score": 0.7832618690803924,
+     "description": "This surrealist work explores the theme of 'A glass lighthouse in a storm' through . The artist uses collage, automatism to evoke strangeness, dream.",
+     "elements": [],
+     "emotions": [
+      "strangeness",
+      "dream",
+      "subconscious"
+     ],
+     "medium": "digital",
+     "metadata": {
+      "generation_method": "neural_art_generation",
+      "prompt": "A glass lighthouse in a storm",
+      "style_vector": [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     "originality_score": 0.7880763947620757,
+     "style": "surrealist",
+     "techniques": [
+      "collage",
+      "automatism",
+      "displacement"
+     ],
+     "title": "Revelation: A glass lighthouse in a storm..."
+    },
+    "success": true
+   }
+  },
+  {
+   "label": "Morning market in Marrakech",
+   "body": {
+    "prompt": "Morning market in Marrakech",
+    "art_type": "visual",
+    "style": "impressionist",
+    "medium": "painting"
+   },
+   "response": {
+    "artwork": {
+     "aesthetic_score": 0.9525653166180188,
+     "creativity_score": 0.916408630732925,
+     "description": "This impressionist work explores the theme of 'Morning market in Marrakech' through . The artist uses plein-air painting, pure colors to evoke joy, lightness.",
+     "elements": [],
+     "emotions": [
+      "joy",
+      "lightness",
+      "the present moment"
+     ],
+     "medium": "painting",
+     "metadata": {
+      "generation_method": "neural_art_generation",
+      "prompt": "Morning market in Marrakech",
+      "style_vector": [
+       0.0,
+       0.0,
+       1.0,
+       0.0
+      ]
+     },
+     "originality_score": 0.8916073553952177,
+     "style": "impressionist",
+     "techniques": [
+      "plein-air painting",
+      "pure colors",
+      "light effects"
+     ],
+     "title": "Light: Morning market in Marrakech..."
+    },
+    "success": true
+   }
+  },
+  {
+   "label": "Silence after the rain",
+   "body": {
+    "prompt": "Silence after the rain",
+    "art_type": "visual",
+    "style": "abstract",
+    "medium": "photography"
+   },
+   "response": {
+    "artwork": {
+     "aesthetic_score": 0.8320795839015734,
+     "creativity_score": 0.8085670581366071,
+     "description": "This abstract work explores the theme of 'Silence after the rain' through . The artist uses pure colors, strong contrasts to evoke energy, mystery.",
+     "elements": [],
+     "emotions": [
+      "energy",
+      "mystery",
+      "freedom",
+      "tension"
+     ],
+     "medium": "photography",
+     "metadata": {
+      "generation_method": "neural_art_generation",
+      "prompt": "Silence after the rain",
+      "style_vector": [
+       1.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "originality_score": 0.6944605691569224,
+     "style": "abstract",
+     "techniques": [
+      "pure colors",
+      "strong contrasts",
+      "free composition"
+     ],
+     "title": "Energy: Silence after the rain..."
+    },
+    "success": true
+   }
+  }
+ ],
+ "writing": [
+  {
+   "label": "The ocean remembers every ship",
+   "body": {
+    "prompt": "The ocean remembers every ship",
+    "genre": "poetry"
+   },
+   "response": {
+    "content": "The ocean remembers every ship in the wind\nfleeting love\ndramatic, drifting away",
+    "genre": "poetry",
+    "prompt": "The ocean remembers every ship",
+    "success": true
+   }
+  },
+  {
+   "label": "A robot learns to bake bread",
+   "body": {
+    "prompt": "A robot learns to bake bread",
+    "genre": "prose"
+   },
+   "response": {
+    "content": "The story begins with A robot learns to bake bread. In this short story, the theme of history unfolds through the characters and their relationships. The story explores the depths of the human soul and reveals universal truths about history.",
+    "genre": "prose",
+    "prompt": "A robot learns to bake bread",
+    "success": true
+   }
+  },
+  {
+   "label": "Two astronauts argue about coffee",
+   "body": {
+    "prompt": "Two astronauts argue about coffee",
+    "genre": "script"
+   },
+   "response": {
+    "content": "SCENE 1\nPlace: somewhere mysterious\nTime: present day\n\nCHARACTER 1: (lost in thought) Two astronauts argue about coffee...\nCHARACTER 2: What are you looking for in relation?\nCHARACTER 1: (whispering) mysterious...\nCHARACTER 2: (smiling) Then let's begin.\n",
+    "genre": "script",
+    "prompt": "Two astronauts argue about coffee",
+    "success": true
+   }
+  }
+ ],
+ "music": [
+  {
+   "label": "Sunrise over the desert",
+   "body": {
+    "prompt": "Sunrise over the desert",
+    "genre": "classical"
+   },
+   "response": {
+    "content": "MUSICAL COMPOSITION: Sunrise over the desert\nGenre: Classical\nScale: C major\nTempo: largo\nLead instrument: violin\nMood: serene\n\nSTRUCTURE:\nIntro - Main theme\nVerse 1 - Melodic exploration\nChorus - Central theme with harmony\nBridge - Creative transition\nVerse 2 - Theme variation\nOutro - Resolution\n\nSUGGESTED MELODY:\nBuilt on C major, the melody has a serene feel\nwith the violin as the lead voice.\nThe largo tempo sets a serene atmosphere.",
+    "genre": "classical",
+    "prompt": "Sunrise over the desert",
+    "success": true
+   }
+  },
+  {
+   "label": "Rainy night in a jazz club",
+   "body": {
+    "prompt": "Rainy night in a jazz club",
+    "genre": "jazz"
+   },
+   "response": {
+    "content": "MUSICAL COMPOSITION: Rainy night in a jazz club\nGenre: Jazz\nScale: bebop\nTempo: up-tempo\nLead instrument: piano\nMood: rhythmic\n\nSTRUCTURE:\nIntro - Main theme\nVerse 1 - Melodic exploration\nChorus - Central theme with harmony\nBridge - Creative transition\nVerse 2 - Theme variation\nOutro - Resolution\n\nSUGGESTED MELODY:\nBuilt on bebop, the melody has a rhythmic feel\nwith the piano as the lead voice.\nThe up-tempo tempo sets a rhythmic atmosphere.",
+    "genre": "jazz",
+    "prompt": "Rainy night in a jazz club",
+    "success": true
+   }
+  },
+  {
+   "label": "Neon city chase",
+   "body": {
+    "prompt": "Neon city chase",
+    "genre": "electronic"
+   },
+   "response": {
+    "content": "MUSICAL COMPOSITION: Neon city chase\nGenre: Electronic\nScale: analog\nTempo: house\nLead instrument: effects\nMood: energetic\n\nSTRUCTURE:\nIntro - Main theme\nVerse 1 - Melodic exploration\nChorus - Central theme with harmony\nBridge - Creative transition\nVerse 2 - Theme variation\nOutro - Resolution\n\nSUGGESTED MELODY:\nBuilt on analog, the melody has a energetic feel\nwith the effects as the lead voice.\nThe house tempo sets a energetic atmosphere.",
+    "genre": "electronic",
+    "prompt": "Neon city chase",
+    "success": true
+   }
+  }
+ ],
+ "science": [
+  {
+   "label": "Self-healing concrete",
+   "body": {
+    "research_area": "Self-healing concrete",
+    "innovation_level": "moderate",
+    "domain": "chemistry"
+   },
+   "response": {
+    "concept": {
+     "challenges": [
+      "Developing new methods",
+      "Fitting with existing theories",
+      "Large-scale validation"
+     ],
+     "description": "A new approach combining chemical bonds and thermodynamics to explain how polymer, solution and reaction interact in a wider context.",
+     "domain": "chemistry",
+     "evidence_level": "Moderate",
+     "feasibility_score": 0.5354697333957855,
+     "hypothesis": "If polymer interacts with molecule through spectroscopy, then Self-healing concrete should be observable under the right experimental conditions.",
+     "impact_score": 0.680058993313654,
+     "innovation_level": "moderate",
+     "metadata": {
+      "domain": "chemistry",
+      "generation_timestamp": "2026-12-15T11:32:47.541054",
+      "innovation_level": "moderate",
+      "research_area": "Self-healing concrete"
+     },
+     "methodology": [],
+     "novelty_score": 0.5126989886481813,
+     "potential_applications": [
+      "Renewable energy",
+      "Quantum computing",
+      "Biodiversity conservation"
+     ],
+     "title": "Concept chemistry: Self-healing concrete"
+    },
+    "success": true
+   }
+  },
+  {
+   "label": "Gut bacteria and mood",
+   "body": {
+    "research_area": "Gut bacteria and mood",
+    "innovation_level": "breakthrough",
+    "domain": "biology"
+   },
+   "response": {
+    "concept": {
+     "challenges": [
+      "Radical conceptual paradigm",
+      "Advanced experimental technology",
+      "Acceptance by the scientific community"
+     ],
+     "description": "A conceptual revolution unifying evolution and ecology through a new paradigm that explains organism as a manifestation of protein in the context of cell.",
+     "domain": "biology",
+     "evidence_level": "Low",
+     "feasibility_score": 0.5857953857530045,
+     "hypothesis": "If cell interacts with adaptation through experimentation, then Gut bacteria and mood should be observable under the right experimental conditions.",
+     "impact_score": 0.9374984618073885,
+     "innovation_level": "breakthrough",
+     "metadata": {
+      "domain": "biology",
+      "generation_timestamp": "2026-12-15T11:32:47.543229",
+      "innovation_level": "breakthrough",
+      "research_area": "Gut bacteria and mood"
+     },
+     "methodology": [],
+     "novelty_score": 0.8789151250797613,
+     "potential_applications": [
+      "Gene therapies",
+      "Personalized treatments",
+      "New materials",
+      "Artificial intelligence",
+      "Sustainable development"
+     ],
+     "title": "Concept biology: Gut bacteria and mood"
+    },
+    "success": true
+   }
+  },
+  {
+   "label": "AI that explains its own mistakes",
+   "body": {
+    "research_area": "AI that explains its own mistakes",
+    "innovation_level": "moderate",
+    "domain": "ai_computer"
+   },
+   "response": {
+    "concept": {
+     "challenges": [
+      "Developing new methods",
+      "Fitting with existing theories",
+      "Large-scale validation"
+     ],
+     "description": "A new approach combining complexity and artificial intelligence to explain how algorithm, optimization and data interact in a wider context.",
+     "domain": "ai_computer",
+     "evidence_level": "Moderate",
+     "feasibility_score": 0.6082422042351726,
+     "hypothesis": "If data interacts with optimization through simulation, then AI that explains its own mistakes should be observable under the right experimental conditions.",
+     "impact_score": 0.6940797239232649,
+     "innovation_level": "moderate",
+     "metadata": {
+      "domain": "ai_computer",
+      "generation_timestamp": "2026-12-15T11:32:47.544889",
+      "innovation_level": "moderate",
+      "research_area": "AI that explains its own mistakes"
+     },
+     "methodology": [],
+     "novelty_score": 0.5532886457557482,
+     "potential_applications": [
+      "Artificial intelligence",
+      "Renewable energy",
+      "Biodiversity conservation"
+     ],
+     "title": "Concept ai_computer: AI that explains its own mistakes"
+    },
+    "success": true
+   }
+  }
+ ]
+}

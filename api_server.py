@@ -6,7 +6,8 @@ Serveur Flask pour exposer les fonctionnalités du modèle d'IA créative
 via une API REST complète avec documentation Swagger.
 """
 
-from flask import Flask, request, jsonify, render_template
+import os
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import json
 import logging
@@ -24,7 +25,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Initialisation de l'application Flask
-app = Flask(__name__)
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site')
+app = Flask(__name__, static_folder=None)
 CORS(app)  # Active CORS pour les requêtes cross-origin
 
 # Initialisation des modules d'IA
@@ -41,8 +43,14 @@ except Exception as e:
 
 @app.route('/')
 def index():
-    """Page d'accueil de l'API"""
-    return render_template('index.html')
+    """The web UI (same page as the GitHub Pages demo)."""
+    return send_from_directory(SITE, 'index.html')
+
+
+@app.route('/<path:path>')
+def site_files(path):
+    return send_from_directory(SITE, path)
+
 
 @app.route('/api/health', methods=['GET'])
 def health_check():
@@ -76,12 +84,15 @@ def generate_ideas():
         if not creative_ai:
             return jsonify({'error': 'Creative AI module not available'}), 503
         
-        # Génère les idées
-        ideas = creative_ai.generate_innovative_ideas(context, domain, num_ideas)
+        # Génère les idées (a few extra, then drop duplicates: the untrained networks often repeat themselves)
+        ideas = creative_ai.generate_innovative_ideas(context, domain, num_ideas * 3)
         
         # Convertit en format JSON
-        ideas_json = []
+        ideas_json, seen = [], set()
         for idea in ideas:
+            if idea.content in seen or len(ideas_json) >= num_ideas:
+                continue
+            seen.add(idea.content)
             ideas_json.append({
                 'content': idea.content,
                 'category': idea.category,

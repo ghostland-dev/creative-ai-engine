@@ -15,9 +15,10 @@ It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architectu
 
 ## Try it
 
-**In your browser:** [ghostland-dev.github.io/creative-ai-engine](https://ghostland-dev.github.io/creative-ai-engine/) is the same web UI. PyTorch can't run in the browser, so it calls the API hosted on the Hugging Face Space.
+**In your browser:** [ghostland-dev.github.io/creative-ai-engine](https://ghostland-dev.github.io/creative-ai-engine/). Pick one of the 5 generators (💡 Ideas, 🎨 Visual art, ✍️ Writing, 🎵 Music, 🔬 Science), write a prompt or press **🎲 Surprise me**, and results stack up in a feed with score bars, copy and rating buttons. A daily challenge and XP / badges come with it.
+PyTorch can't run in the browser, so the page calls the API on the Hugging Face Space. When that server is offline, the sample prompts still work: they show real outputs the engine generated earlier (`site/samples.json`, labelled *offline preview*).
 
-**Online:** open the [live demo](https://huggingface.co/spaces/__HF_USER__/creative-ai-engine) and use one of the three panels: *Idea generator*, *Art generator* (visual / text / music) or *Scientific concept*.
+**Online:** the [live demo](https://huggingface.co/spaces/__HF_USER__/creative-ai-engine) serves the same page with the engine behind it.
 
 **Locally with Docker:**
 
@@ -62,7 +63,9 @@ Which carries me somewhere dramatic
 | `creative_ai_model.py` | `CreativeAIModel`: idea generation with three `nn.Module`s (`DivergentThinkingModule`, `AnalogicalReasoningModule`, `CombinatorialInnovationModule`), a `CreativeMemory` and a feedback hook |
 | `art_generation_module.py` | Visual art (8 styles × 6 media), text (poetry, prose, script) and music (classical, jazz, electronic) |
 | `scientific_innovation_module.py` | Knowledge base for 10 scientific domains, theory/hypothesis/application generators, 4 innovation levels |
-| `api_server.py` | Flask REST API + web UI (`templates/index.html`) |
+| `api_server.py` | Flask REST API + web UI (`site/index.html`) |
+| `site/` | Web UI (also published on GitHub Pages), sample outputs, shared XP kit |
+| `scripts/make_samples.py` | Regenerates `site/samples.json` from the engine |
 | `run.py` | CLI entry point (`--api`, `--demo`, `--interactive`, `--test`, `--check-deps`) |
 | `config.py` | Model and generation settings |
 

@@ -7,7 +7,7 @@ sdk: docker
 app_port: 7860
 pinned: false
 license: mit
-short_description: Generate ideas, art briefs, poems, music and science concepts
+short_description: Ideas, art briefs, poems, music and science concepts (prototype)
 ---
 
 Prototype creative generator (ideas, visual art briefs, poems, music sketches and scientific concepts) built with PyTorch and Flask.
