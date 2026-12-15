@@ -42,10 +42,11 @@
   .gen { border:1px solid var(--line); background:var(--panel); border-radius:14px; padding:12px; cursor:pointer; text-align:left; transition:.15s; position:relative; }
   .gen:hover { transform:translateY(-2px); border-color:var(--accent); }
   .gen[aria-pressed=true] { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent); background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 8%,var(--panel)),var(--panel)); }
-  .gen .e { font-size:26px; display:block; }
+  .gen .e { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; margin-bottom:6px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+  .gen .e .ic { width:20px; height:20px; }
   .gen b { display:block; font-size:14px; margin-top:4px; }
   .gen small { color:var(--muted); font-size:12px; display:block; }
-  .gen .used { position:absolute; top:8px; right:10px; font-size:12px; }
+  .gen .used { position:absolute; top:8px; right:10px; color:var(--ok, #16a34a); }
   .gen:focus-visible, .btn:focus-visible, .pchip:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:2px; }
 
   .layout { display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:18px; align-items:start; }
@@ -73,11 +74,16 @@
 
   .feed { display:grid; gap:14px; }
   .empty { padding:36px 20px; text-align:center; color:var(--muted); }
-  .empty .big { font-size:46px; }
+  .empty .big { display:inline-grid; place-items:center; width:72px; height:72px; border-radius:20px; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); margin-bottom:6px; }
+  .empty .big .ic { width:36px; height:36px; }
   .res { padding:18px; animation:rise .35s cubic-bezier(.2,.9,.3,1.2); }
   @keyframes rise { from { opacity:0; transform:translateY(10px); } }
   .res header { display:flex; gap:10px; align-items:flex-start; margin-bottom:10px; }
-  .res header .e { font-size:24px; }
+  .res header .e { display:grid; place-items:center; width:40px; height:40px; border-radius:11px; flex:none; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+  .res header .e .ic { width:20px; height:20px; }
+  .cols h4 .ic, .msg h3 .ic { color:var(--accent); }
+  .stars button .ic { width:18px; height:18px; }
+  .stars button.on .ic { fill:currentColor; }
   .res header h3 { margin:0; font-size:16px; line-height:1.3; }
   .res header small { color:var(--muted); font-size:12.5px; }
   .res .tools { margin-left:auto; display:flex; gap:6px; }
@@ -117,7 +123,7 @@
   <section class="hero">
     <div class="chips">
       <span class="chip"><span class="dot" id="dot"></span> <b id="status">Checking the engine…</b></span>
-      <span class="chip">🧪 Prototype · PyTorch modules, not trained yet</span>
+      <span class="chip"><i data-i="flask-conical"></i> Prototype · PyTorch modules, not trained yet</span>
     </div>
     <h1>Your <em>creative</em> sparring partner.</h1>
     <p class="lead">Give it a spark: a problem, a scene, a mood or a research question. It answers with ideas, art briefs, poems, music sketches or scientific hypotheses, each scored for creativity and feasibility.</p>
@@ -132,14 +138,14 @@
       <div id="fields"></div>
       <div class="pchips" id="pchips" aria-label="Sample prompts"></div>
       <div class="actions">
-        <button class="btn primary" type="submit" id="go">✨ Generate</button>
-        <button class="btn" type="button" id="surprise" title="Fill in a random sample prompt">🎲 Surprise me</button>
+        <button class="btn primary" type="submit" id="go"><i data-i="sparkles"></i> Generate</button>
+        <button class="btn" type="button" id="surprise" title="Fill in a random sample prompt"><i data-i="dices"></i> Surprise me</button>
       </div>
       <div class="daily-card" id="daily"></div>
     </form>
 
     <section class="feed" id="feed" aria-live="polite">
-      <div class="card empty" id="empty"><div class="big">💡</div><p><b>Pick a sample prompt</b> or write your own, then press Generate.<br>Results stack up here.</p></div>
+      <div class="card empty" id="empty"><div class="big"><i data-i="lightbulb"></i></div><p><b>Pick a sample prompt</b> or write your own, then press Generate.<br>Results stack up here.</p></div>
     </section>
   </section>
 
@@ -153,22 +159,22 @@
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  Arcade.init({ project: "creative", title: "🧠 Creative AI Engine", accent: "#6d5df5" });
+  Arcade.init({ project: "creative", title: "Creative AI Engine", accent: "#6d5df5" });
 
   // The live engine is the Flask server that serves this page. GitHub Pages has no server: offline preview.
   const API_BASE = "";
   const STATIC_HOST = location.hostname.endsWith("github.io");
 
   const GENS = {
-    ideas: { e: "💡", t: "Ideas", s: "Brainstorm", endpoint: "/api/ideas/generate", title: "💡 Brainstorm ideas", sub: "Describe a problem or a context. Get several ideas, scored.",
+    ideas: { e: "lightbulb", t: "Ideas", s: "Brainstorm", endpoint: "/api/ideas/generate", title: "Brainstorm ideas", sub: "Describe a problem or a context. Get several ideas, scored.",
       fields: [["context", "textarea", "Context", "e.g. Reduce food waste in cities"], ["domain", "select", "Domain", ["general", "technology", "art", "science", "business"]], ["num_ideas", "number", "How many", 4]] },
-    visual: { e: "🎨", t: "Visual art", s: "Art brief", endpoint: "/api/art/generate", title: "🎨 Visual art brief", sub: "A scene or a feeling. Get a title, elements, techniques and emotions.",
+    visual: { e: "palette", t: "Visual art", s: "Art brief", endpoint: "/api/art/generate", title: "Visual art brief", sub: "A scene or a feeling. Get a title, elements, techniques and emotions.",
       fields: [["prompt", "textarea", "Prompt", "e.g. A glass lighthouse in a storm"], ["style", "select", "Style", ["abstract", "realistic", "impressionist", "surrealist"]], ["medium", "select", "Medium", ["digital", "painting", "sculpture", "photography"]]], extra: { art_type: "visual" } },
-    writing: { e: "✍️", t: "Writing", s: "Poem · story · script", endpoint: "/api/art/textual", title: "✍️ Writing", sub: "A first line or a situation. Get a poem, a short story or a scene.",
+    writing: { e: "pen-line", t: "Writing", s: "Poem · story · script", endpoint: "/api/art/textual", title: "Writing", sub: "A first line or a situation. Get a poem, a short story or a scene.",
       fields: [["prompt", "textarea", "Prompt", "e.g. The ocean remembers every ship"], ["genre", "select", "Genre", ["poetry", "prose", "script"]]] },
-    music: { e: "🎵", t: "Music", s: "Composition sketch", endpoint: "/api/art/musical", title: "🎵 Music sketch", sub: "A mood or a place. Get scale, tempo, instruments and structure.",
+    music: { e: "music", t: "Music", s: "Composition sketch", endpoint: "/api/art/musical", title: "Music sketch", sub: "A mood or a place. Get scale, tempo, instruments and structure.",
       fields: [["prompt", "textarea", "Prompt", "e.g. Rainy night in a jazz club"], ["genre", "select", "Genre", ["classical", "jazz", "electronic"]]] },
-    science: { e: "🔬", t: "Science", s: "Hypothesis", endpoint: "/api/science/generate", title: "🔬 Scientific concept", sub: "A research area. Get a hypothesis, methods, applications and risks.",
+    science: { e: "microscope", t: "Science", s: "Hypothesis", endpoint: "/api/science/generate", title: "Scientific concept", sub: "A research area. Get a hypothesis, methods, applications and risks.",
       fields: [["research_area", "textarea", "Research area", "e.g. Self-healing concrete"], ["innovation_level", "select", "Ambition", ["incremental", "moderate", "breakthrough", "revolutionary"]], ["domain", "select", "Domain", ["physics", "biology", "chemistry", "ai_computer", "medicine"]]] },
   };
   const LABEL = { ai_computer: "AI / computing" };
@@ -198,7 +204,7 @@
     for (const [k, g] of Object.entries(GENS)) {
       const b = document.createElement("button");
       b.type = "button"; b.className = "gen"; b.setAttribute("aria-pressed", k === gen);
-      b.innerHTML = `<span class="e">${g.e}</span><b>${g.t}</b><small>${g.s}</small>${Arcade.get(usedKey(k)) ? '<span class="used" title="Used">✅</span>' : ""}`;
+      b.innerHTML = `<span class="e">${Arcade.icon(g.e)}</span><b>${g.t}</b><small>${g.s}</small>${Arcade.get(usedKey(k)) ? '<span class="used" title="Used">' + Arcade.icon("circle-check") + '</span>' : ""}`;
       b.onclick = () => { gen = k; renderGens(); renderForm(); $("fields").querySelector("textarea").focus(); };
       $("gens").appendChild(b);
     }
@@ -224,7 +230,7 @@
     const today = daily();
     (samples[gen] || []).forEach((s, i) => {
       const c = document.createElement("button"); c.type = "button"; c.className = "pchip" + (today.gen === gen && today.i === i ? " daily" : "");
-      c.textContent = (today.gen === gen && today.i === i ? "⭐ " : "") + s.label; c.onclick = () => fill(s);
+      c.innerHTML = (today.gen === gen && today.i === i ? Arcade.icon("star") + " " : "") + esc(s.label); c.onclick = () => fill(s);
       chips.appendChild(c);
     });
     renderDaily();
@@ -241,7 +247,7 @@
   function renderDaily() {
     const d = daily(), s = (samples[d.gen] || [])[d.i];
     const done = Arcade.get(d.key);
-    $("daily").innerHTML = s ? `<b>⭐ Today's challenge ${done ? "· done ✅" : "· +25 XP"}</b>${GENS[d.gen].e} ${GENS[d.gen].t}: “${s.label}”` +
+    $("daily").innerHTML = s ? `<b>${Arcade.icon("star")} Today's challenge ${done ? "· done " + Arcade.icon("circle-check") : "· +25 XP"}</b>${Arcade.icon(GENS[d.gen].e)} ${GENS[d.gen].t}: “${s.label}”` +
       (gen !== d.gen && !done ? ` <button class="pchip" type="button" id="goDaily">Go →</button>` : "") : "";
     const b = $("goDaily"); if (b) b.onclick = () => { gen = d.gen; renderGens(); renderForm(); fill(s); };
   }
@@ -269,7 +275,7 @@
     }
     if (data) { show(gen, body, data, preview); reward(gen, body, preview); }
     else showOffline(err);
-    busy = false; $("go").disabled = false; $("go").textContent = "✨ Generate";
+    busy = false; $("go").disabled = false; $("go").innerHTML = Arcade.icon("sparkles") + " Generate";
   };
 
   const pct = v => Math.round((v || 0) * 100);
@@ -296,16 +302,17 @@
       html = `<p class="text${kind === "music" ? " mono" : ""}">${esc(d.content)}</p>`; copy = d.content;
     } else {
       const c = d.concept;
-      html = `<p style="margin:0 0 10px">${esc(c.description)}</p><p class="text" style="font-size:15.5px">💭 ${esc(c.hypothesis)}</p>
-        <div class="cols"><div><h4>🔬 Method</h4>${list(c.methodology)}</div><div><h4>🚀 Applications</h4>${list(c.potential_applications)}</div><div><h4>⚠️ Challenges</h4>${list(c.challenges)}</div></div>
+      html = `<p style="margin:0 0 10px">${esc(c.description)}</p><p class="text" style="font-size:15.5px">${esc(c.hypothesis)}</p>
+        <div class="cols">${[["microscope", "Method", c.methodology], ["rocket", "Applications", c.potential_applications], ["triangle-alert", "Challenges", c.challenges]]
+          .filter(([, , l]) => l && l.length).map(([i, t, l]) => `<div><h4>${Arcade.icon(i)} ${t}</h4>${list(l)}</div>`).join("")}</div>
         <div class="meters" style="margin-top:12px">${meter("Novelty", c.novelty_score)}${meter("Feasibility", c.feasibility_score)}${meter("Impact", c.impact_score)}</div>`;
       copy = c.title + "\n\n" + c.hypothesis;
     }
     const title = kind === "visual" ? d.artwork.title : kind === "science" ? d.concept.title : prompt;
-    card.innerHTML = `<header><span class="e">${g.e}</span><div><h3>${esc(title)} ${tag}</h3><small>${g.t}${body.genre ? " · " + esc(body.genre) : ""}${body.style ? " · " + esc(body.style) : ""}</small></div>
-      <div class="tools"><button type="button" class="copy" title="Copy">📋 Copy</button></div></header>${html}
-      <div class="stars" aria-label="Rate this result">Rate it:${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`).join("")}</div>`;
-    card.querySelector(".copy").onclick = e => { navigator.clipboard?.writeText(copy).then(() => { e.target.textContent = "✅ Copied"; setTimeout(() => e.target.textContent = "📋 Copy", 1500); }); };
+    card.innerHTML = `<header><span class="e">${Arcade.icon(g.e)}</span><div><h3>${esc(title)} ${tag}</h3><small>${g.t}${body.genre ? " · " + esc(body.genre) : ""}${body.style ? " · " + esc(body.style) : ""}</small></div>
+      <div class="tools"><button type="button" class="copy" title="Copy">${Arcade.icon("copy")} Copy</button></div></header>${html}
+      <div class="stars" aria-label="Rate this result">Rate it:${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} star${n > 1 ? "s" : ""}">${Arcade.icon("star")}</button>`).join("")}</div>`;
+    card.querySelector(".copy").onclick = e => { navigator.clipboard?.writeText(copy).then(() => { const btn = e.currentTarget; btn.innerHTML = Arcade.icon("check") + " Copied"; setTimeout(() => btn.innerHTML = Arcade.icon("copy") + " Copy", 1500); }); };
     let rated = false;
     card.querySelectorAll(".stars button").forEach(b => b.onclick = () => {
       const n = +b.dataset.n; card.querySelectorAll(".stars button").forEach(x => x.classList.toggle("on", +x.dataset.n <= n));
@@ -318,7 +325,7 @@
   function showOffline(err) {
     $("empty")?.remove();
     const card = document.createElement("article"); card.className = "card msg";
-    card.innerHTML = `<h3>😴 Custom prompts need the live engine</h3>
+    card.innerHTML = `<h3>${Arcade.icon("server-off")} Custom prompts need the live engine</h3>
       <p>${STATIC_HOST ? "This page is hosted on GitHub Pages, which can't run the PyTorch engine." : "The server didn't answer" + (err ? ` (${esc(err)})` : "") + "."} Pick one of the <b>sample prompts</b> to see real outputs it generated earlier, or run it on your machine:</p>
       <code class="cmd">git clone https://github.com/ghostland-dev/creative-ai-engine
 cd creative-ai-engine && docker build -t creative-ai . && docker run -p 7860:7860 creative-ai</code>`;

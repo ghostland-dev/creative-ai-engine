@@ -27,7 +27,7 @@ def print_separator(title: str):
 
 def print_section(title: str):
     """Affiche un titre de section"""
-    print(f"\n🔹 {title}")
+    print(f"\n{title}")
     print("-" * 60)
 
 def demo_ideas_generation():
@@ -52,14 +52,14 @@ def demo_ideas_generation():
             ideas = creative_ai.generate_innovative_ideas(context, domain, 3)
             
             for i, idea in enumerate(ideas, 1):
-                print(f"\n💡 Idée {i}:")
+                print(f"\nIdée {i}:")
                 print(f"   {idea.content}")
-                print(f"   📊 Créativité: {idea.creativity_score:.2f} | "
+                print(f"   Créativité: {idea.creativity_score:.2f} | "
                       f"Nouveauté: {idea.novelty_score:.2f} | "
                       f"Faisabilité: {idea.feasibility_score:.2f}")
                 
         except Exception as e:
-            print(f"❌ Erreur: {e}")
+            print(f"Erreur: {e}")
 
 def demo_art_generation():
     """Démonstration de la génération d'art"""
@@ -77,7 +77,7 @@ def demo_art_generation():
     ]
     
     for prompt, style, medium in visual_prompts:
-        print(f"\n🎨 Prompt: {prompt}")
+        print(f"\nPrompt: {prompt}")
         print(f"   Style: {style} | Médium: {medium}")
         
         try:
@@ -85,12 +85,12 @@ def demo_art_generation():
             print(f"   Titre: {artwork.title}")
             print(f"   Description: {artwork.description}")
             print(f"   Éléments: {', '.join(artwork.elements)}")
-            print(f"   📊 Créativité: {artwork.creativity_score:.2f} | "
+            print(f"   Créativité: {artwork.creativity_score:.2f} | "
                   f"Originalité: {artwork.originality_score:.2f} | "
                   f"Esthétique: {artwork.aesthetic_score:.2f}")
                 
         except Exception as e:
-            print(f"❌ Erreur: {e}")
+            print(f"Erreur: {e}")
     
     # Exemples d'art textuel
     print_section("Art Textuel - Poésie")
@@ -102,7 +102,7 @@ def demo_art_generation():
     ]
     
     for prompt in poetry_prompts:
-        print(f"\n📝 Prompt: {prompt}")
+        print(f"\nPrompt: {prompt}")
         
         try:
             poetry = art_module.generate_textual_content(prompt, "poetry")
@@ -110,7 +110,7 @@ def demo_art_generation():
             print(f"   {poetry}")
                 
         except Exception as e:
-            print(f"❌ Erreur: {e}")
+            print(f"Erreur: {e}")
     
     # Exemples d'art musical
     print_section("Art Musical")
@@ -122,7 +122,7 @@ def demo_art_generation():
     ]
     
     for prompt, genre in musical_prompts:
-        print(f"\n🎵 Prompt: {prompt} | Genre: {genre}")
+        print(f"\nPrompt: {prompt} | Genre: {genre}")
         
         try:
             music = art_module.generate_musical_content(prompt, genre)
@@ -130,7 +130,7 @@ def demo_art_generation():
             print(f"   {music}")
                 
         except Exception as e:
-            print(f"❌ Erreur: {e}")
+            print(f"Erreur: {e}")
 
 def demo_scientific_innovation():
     """Démonstration de l'innovation scientifique"""
@@ -157,30 +157,30 @@ def demo_scientific_innovation():
                 research_area, innovation_level, domain
             )
             
-            print(f"\n🔬 Concept: {concept.title}")
+            print(f"\nConcept: {concept.title}")
             print(f"   Description: {concept.description}")
             print(f"   Hypothèse: {concept.hypothesis}")
             print(f"   Niveau de preuve: {concept.evidence_level}")
             
-            print(f"\n   📊 Scores:")
+            print(f"\n   Scores:")
             print(f"   Nouveauté: {concept.novelty_score:.2f} | "
                   f"Faisabilité: {concept.feasibility_score:.2f} | "
                   f"Impact: {concept.impact_score:.2f}")
             
-            print(f"\n   🎯 Applications potentielles:")
+            print(f"\n   Applications potentielles:")
             for app in concept.potential_applications[:3]:
                 print(f"   • {app}")
             
-            print(f"\n   ⚠️ Défis:")
+            print(f"\n   Défis:")
             for challenge in concept.challenges[:2]:
                 print(f"   • {challenge}")
             
-            print(f"\n   🔬 Méthodologie:")
+            print(f"\n   Méthodologie:")
             for method in concept.methodology[:2]:
                 print(f"   • {method}")
                 
         except Exception as e:
-            print(f"❌ Erreur: {e}")
+            print(f"Erreur: {e}")
 
 def demo_creative_techniques():
     """Démonstration des techniques de créativité"""
@@ -203,7 +203,7 @@ def demo_creative_techniques():
             print(f"   {i}. {idea.content}")
             
     except Exception as e:
-        print(f"❌ Erreur: {e}")
+        print(f"Erreur: {e}")
     
     print_section("Raisonnement Analogique")
     print("Recherche d'analogies créatives...")
@@ -219,7 +219,7 @@ def demo_creative_techniques():
             print(f"   • {analogy}")
             
     except Exception as e:
-        print(f"❌ Erreur: {e}")
+        print(f"Erreur: {e}")
     
     print_section("Innovation Combinatoire")
     print("Combinaison d'éléments existants...")
@@ -241,7 +241,7 @@ def demo_creative_techniques():
             print(f"   {i}. {combo}")
             
     except Exception as e:
-        print(f"❌ Erreur: {e}")
+        print(f"Erreur: {e}")
 
 def demo_performance_metrics():
     """Démonstration des métriques de performance"""
@@ -262,7 +262,7 @@ def demo_performance_metrics():
         print(f"   Vitesse: {10 / (end_time - start_time):.1f} idées/seconde")
         
     except Exception as e:
-        print(f"❌ Erreur: {e}")
+        print(f"Erreur: {e}")
     
     print_section("Qualité des Générations")
     
@@ -285,11 +285,11 @@ def demo_performance_metrics():
         print(f"   Idées très créatives (>0.8): {high_creativity}/{len(ideas)}")
         
     except Exception as e:
-        print(f"❌ Erreur: {e}")
+        print(f"Erreur: {e}")
 
 def main():
     """Fonction principale de démonstration"""
-    print("🧠 DÉMONSTRATION DU MODÈLE D'IA CRÉATIVE")
+    print("DÉMONSTRATION DU MODÈLE D'IA CRÉATIVE")
     print(f"   Heure de début: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
     try:
@@ -301,13 +301,13 @@ def main():
         demo_performance_metrics()
         
         print_separator("DÉMONSTRATION TERMINÉE")
-        print("✅ Toutes les démonstrations ont été exécutées avec succès!")
+        print("Toutes les démonstrations ont été exécutées avec succès!")
         print(f"   Heure de fin: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         
     except KeyboardInterrupt:
-        print("\n\n⚠️ Démonstration interrompue par l'utilisateur")
+        print("\n\nDémonstration interrompue par l'utilisateur")
     except Exception as e:
-        print(f"\n\n❌ Erreur générale: {e}")
+        print(f"\n\nErreur générale: {e}")
         import traceback
         traceback.print_exc()
 

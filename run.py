@@ -17,7 +17,7 @@ def print_banner():
     print("""
     ╔══════════════════════════════════════════════════════════════╗
     ║                                                              ║
-    ║              🧠 MODÈLE D'IA CRÉATIVE AVANCÉ                 ║
+    ║              MODÈLE D'IA CRÉATIVE AVANCÉ                 ║
     ║                                                              ║
     ║        Génération d'idées novatrices, d'art et de           ║
     ║              concepts scientifiques avec une                 ║
@@ -28,7 +28,7 @@ def print_banner():
 
 def check_dependencies():
     """Vérifie les dépendances requises"""
-    print("🔍 Vérification des dépendances...")
+    print("Vérification des dépendances...")
     
     required_packages = [
         'torch', 'numpy', 'flask', 'flask_cors'
@@ -39,58 +39,58 @@ def check_dependencies():
     for package in required_packages:
         try:
             __import__(package)
-            print(f"  ✅ {package}")
+            print(f"  {package}")
         except ImportError:
-            print(f"  ❌ {package} - MANQUANT")
+            print(f"  {package} - MANQUANT")
             missing_packages.append(package)
     
     if missing_packages:
-        print(f"\n⚠️ Packages manquants: {', '.join(missing_packages)}")
-        print("💡 Installez-les avec: pip install -r requirements.txt")
+        print(f"\nPackages manquants: {', '.join(missing_packages)}")
+        print("Installez-les avec: pip install -r requirements.txt")
         return False
     
-    print("✅ Toutes les dépendances sont installées!")
+    print("Toutes les dépendances sont installées!")
     return True
 
 def run_demo():
     """Lance la démonstration"""
-    print("\n🎬 Lancement de la démonstration...")
+    print("\nLancement de la démonstration...")
     try:
         subprocess.run([sys.executable, "demo.py"], check=True)
     except subprocess.CalledProcessError as e:
-        print(f"❌ Erreur lors de la démonstration: {e}")
+        print(f"Erreur lors de la démonstration: {e}")
     except FileNotFoundError:
-        print("❌ Fichier demo.py non trouvé")
+        print("Fichier demo.py non trouvé")
 
 def run_tests():
     """Lance les tests"""
-    print("\n🧪 Lancement des tests...")
+    print("\nLancement des tests...")
     try:
         subprocess.run([sys.executable, "test_system.py"], check=True)
     except subprocess.CalledProcessError as e:
-        print(f"❌ Erreur lors des tests: {e}")
+        print(f"Erreur lors des tests: {e}")
     except FileNotFoundError:
-        print("❌ Fichier test_system.py non trouvé")
+        print("Fichier test_system.py non trouvé")
 
 def run_api_server(host="0.0.0.0", port=5000, debug=False):
     """Lance le serveur API"""
-    print(f"\n🚀 Lancement du serveur API sur {host}:{port}...")
+    print(f"\nLancement du serveur API sur {host}:{port}...")
     print(f"   Mode debug: {'Activé' if debug else 'Désactivé'}")
     print(f"   Interface web: http://{host}:{port}")
     print(f"   API: http://{host}:{port}/api/health")
-    print("\n💡 Appuyez sur Ctrl+C pour arrêter le serveur")
+    print("\nAppuyez sur Ctrl+C pour arrêter le serveur")
     
     try:
         from api_server import app
         app.run(host=host, port=port, debug=debug)
     except ImportError as e:
-        print(f"❌ Erreur d'import: {e}")
+        print(f"Erreur d'import: {e}")
     except Exception as e:
-        print(f"❌ Erreur lors du lancement du serveur: {e}")
+        print(f"Erreur lors du lancement du serveur: {e}")
 
 def run_interactive_mode():
     """Lance le mode interactif"""
-    print("\n🎯 Mode interactif")
+    print("\nMode interactif")
     print("=" * 50)
     
     try:
@@ -99,11 +99,11 @@ def run_interactive_mode():
         from scientific_innovation_module import ScientificInnovationModule
         
         # Initialisation des modules
-        print("🔄 Initialisation des modules...")
+        print("Initialisation des modules...")
         creative_ai = CreativeAIModel()
         art_module = ArtGenerationModule()
         science_module = ScientificInnovationModule()
-        print("✅ Modules initialisés!")
+        print("Modules initialisés!")
         
         while True:
             print("\n" + "=" * 50)
@@ -124,14 +124,14 @@ def run_interactive_mode():
                     num_ideas = int(num_ideas) if num_ideas else 5
                     ideas = creative_ai.generate_innovative_ideas(context, domain, num_ideas)
                     
-                    print(f"\n💡 {len(ideas)} idées générées:")
+                    print(f"\n{len(ideas)} idées générées:")
                     for i, idea in enumerate(ideas, 1):
                         print(f"\n{i}. {idea.content}")
                         print(f"   Créativité: {idea.creativity_score:.2f} | "
                               f"Nouveauté: {idea.novelty_score:.2f} | "
                               f"Faisabilité: {idea.feasibility_score:.2f}")
                 except Exception as e:
-                    print(f"❌ Erreur: {e}")
+                    print(f"Erreur: {e}")
             
             elif choice == "2":
                 prompt = input("Prompt artistique: ").strip()
@@ -142,19 +142,19 @@ def run_interactive_mode():
                         style = input("Style (abstract/realistic/surrealist): ").strip() or "abstract"
                         medium = input("Médium (digital/painting/sculpture): ").strip() or "digital"
                         artwork = art_module.create_artwork(prompt, art_type, style, medium)
-                        print(f"\n🎨 {artwork.title}")
+                        print(f"\n{artwork.title}")
                         print(f"   {artwork.description}")
                         print(f"   Créativité: {artwork.creativity_score:.2f}")
                     elif art_type == "textual":
                         genre = input("Genre (poetry/prose/script): ").strip() or "poetry"
                         content = art_module.generate_textual_content(prompt, genre)
-                        print(f"\n📝 {content}")
+                        print(f"\n{content}")
                     elif art_type == "musical":
                         genre = input("Genre (classical/jazz/electronic): ").strip() or "classical"
                         content = art_module.generate_musical_content(prompt, genre)
-                        print(f"\n🎵 {content}")
+                        print(f"\n{content}")
                 except Exception as e:
-                    print(f"❌ Erreur: {e}")
+                    print(f"Erreur: {e}")
             
             elif choice == "3":
                 research_area = input("Domaine de recherche: ").strip()
@@ -163,28 +163,28 @@ def run_interactive_mode():
                 
                 try:
                     concept = science_module.generate_scientific_concept(research_area, innovation_level, domain)
-                    print(f"\n🔬 {concept.title}")
+                    print(f"\n{concept.title}")
                     print(f"   {concept.description}")
                     print(f"   Hypothèse: {concept.hypothesis}")
                     print(f"   Nouveauté: {concept.novelty_score:.2f} | "
                           f"Faisabilité: {concept.feasibility_score:.2f} | "
                           f"Impact: {concept.impact_score:.2f}")
                 except Exception as e:
-                    print(f"❌ Erreur: {e}")
+                    print(f"Erreur: {e}")
             
             elif choice == "4":
-                print("👋 Au revoir!")
+                print("Au revoir!")
                 break
             
             else:
-                print("❌ Choix invalide")
+                print("Choix invalide")
     
     except ImportError as e:
-        print(f"❌ Erreur d'import: {e}")
+        print(f"Erreur d'import: {e}")
     except KeyboardInterrupt:
-        print("\n👋 Au revoir!")
+        print("\nAu revoir!")
     except Exception as e:
-        print(f"❌ Erreur: {e}")
+        print(f"Erreur: {e}")
 
 def main():
     """Fonction principale"""
@@ -222,7 +222,7 @@ Exemples d'utilisation:
     args = parser.parse_args()
     
     print_banner()
-    print(f"🕐 {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     
     # Si aucune option n'est spécifiée, affiche l'aide
     if not any([args.demo, args.test, args.api, args.interactive, args.check_deps]):
@@ -236,7 +236,7 @@ Exemples d'utilisation:
     
     # Vérification des dépendances avant de lancer quoi que ce soit
     if not check_dependencies():
-        print("\n❌ Dépendances manquantes. Installez-les d'abord.")
+        print("\nDépendances manquantes. Installez-les d'abord.")
         return
     
     # Exécution des commandes
@@ -256,8 +256,8 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n\n👋 Arrêt demandé par l'utilisateur")
+        print("\n\nArrêt demandé par l'utilisateur")
     except Exception as e:
-        print(f"\n❌ Erreur inattendue: {e}")
+        print(f"\nErreur inattendue: {e}")
         import traceback
         traceback.print_exc()

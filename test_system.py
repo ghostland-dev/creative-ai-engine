@@ -287,7 +287,7 @@ class TestIntegration(unittest.TestCase):
 
 def run_tests():
     """Lance tous les tests"""
-    print("🧪 LANCEMENT DES TESTS DU SYSTÈME D'IA CRÉATIVE")
+    print("LANCEMENT DES TESTS DU SYSTÈME D'IA CRÉATIVE")
     print("=" * 60)
     
     # Création de la suite de tests
@@ -312,7 +312,7 @@ def run_tests():
     
     # Résumé des résultats
     print("\n" + "=" * 60)
-    print("📊 RÉSUMÉ DES TESTS")
+    print("RÉSUMÉ DES TESTS")
     print("=" * 60)
     print(f"Tests exécutés: {result.testsRun}")
     print(f"Échecs: {len(result.failures)}")
@@ -320,19 +320,19 @@ def run_tests():
     print(f"Succès: {result.testsRun - len(result.failures) - len(result.errors)}")
     
     if result.failures:
-        print("\n❌ ÉCHECS:")
+        print("\nÉCHECS:")
         for test, traceback in result.failures:
             print(f"  - {test}: {traceback}")
     
     if result.errors:
-        print("\n💥 ERREURS:")
+        print("\nERREURS:")
         for test, traceback in result.errors:
             print(f"  - {test}: {traceback}")
     
     if result.wasSuccessful():
-        print("\n✅ TOUS LES TESTS SONT PASSÉS!")
+        print("\nTOUS LES TESTS SONT PASSÉS!")
     else:
-        print(f"\n⚠️ {len(result.failures) + len(result.errors)} TEST(S) ONT ÉCHOUÉ")
+        print(f"\n{len(result.failures) + len(result.errors)} TEST(S) ONT ÉCHOUÉ")
     
     return result.wasSuccessful()
 

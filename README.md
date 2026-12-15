@@ -1,12 +1,13 @@
-# 🧠 Creative AI Engine
+# Creative AI Engine
 
 A prototype "creative AI" that generates **ideas**, **visual art briefs**, **poems, prose and scripts**, **music sketches** and **scientific concepts** from a short prompt.
 It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architecture is built from PyTorch modules: divergent thinking, analogical reasoning and combinatorial innovation.
 
-[![Try it in your browser](https://img.shields.io/badge/▶%20Try%20it-GitHub%20Pages-2ea44f)](https://ghostland-dev.github.io/creative-ai-engine/)
+[![Try it in your browser](https://img.shields.io/badge/Live%20demo-GitHub%20Pages-2ea44f?logo=githubpages&logoColor=white)](https://ghostland-dev.github.io/creative-ai-engine/)
 [![Showcase](https://img.shields.io/badge/All%20projects-GitHub%20Pages-blue)](https://ghostland-dev.github.io/opencv-projects/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Author](https://img.shields.io/badge/Author-Ismail%20Mouyahada-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ismail-mouyahada)
 
 > **Status: prototype.** The PyTorch networks are wired in but **not trained**. Text comes from curated vocabularies and templates, and the networks plus random sampling choose how they are combined. The scores (creativity, novelty, feasibility…) are illustrative, not measured. It is a base for experimenting with the architecture, not a trained generative model.
 
@@ -14,7 +15,7 @@ It comes with a REST API (Flask) and a web UI (Tailwind CSS), and its architectu
 
 ## Try it
 
-**In your browser:** [ghostland-dev.github.io/creative-ai-engine](https://ghostland-dev.github.io/creative-ai-engine/). Pick one of the 5 generators (💡 Ideas, 🎨 Visual art, ✍️ Writing, 🎵 Music, 🔬 Science), write a prompt or press **🎲 Surprise me**, and results stack up in a feed with score bars, copy and rating buttons. A daily challenge and XP / badges come with it.
+**In your browser:** [ghostland-dev.github.io/creative-ai-engine](https://ghostland-dev.github.io/creative-ai-engine/). Pick one of the 5 generators (Ideas, Visual art, Writing, Music, Science), write a prompt or press **Surprise me**, and results stack up in a feed with score bars, copy and rating buttons. A daily challenge and XP / badges come with it.
 PyTorch can't run in the browser, so on GitHub Pages the sample prompts show real outputs the engine generated earlier (`site/samples.json`, labelled *offline preview*). Run it locally (below) to generate from your own prompts: the same page then talks to the live engine.
 
 **Locally with Docker:**
@@ -101,4 +102,10 @@ Python · PyTorch · Flask · NumPy · Tailwind CSS · Docker
 
 ---
 
-Made by **Ismail Mouyahada** · [GitHub](https://github.com/ghostland-dev)
+## Author
+
+**Ismail Mouyahada**, software engineer and DevOps engineer: CI/CD, Kubernetes, cloud platforms and open-source security tools. Open to DevOps, platform engineering and software roles.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-ismail--mouyahada-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ismail-mouyahada)
+[![GitHub](https://img.shields.io/badge/GitHub-ghostland--dev-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ghostland-dev)
+[![Website](https://img.shields.io/badge/Website-ismail--mouyahada.com-111111?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.ismail-mouyahada.com)
